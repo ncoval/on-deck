@@ -104,8 +104,8 @@ nav .links a:hover{opacity:1}
 .vol{display:flex;align-items:center;gap:6px;padding:2px 8px;border-radius:7px;color:#fff}
 .vol svg{width:17px;height:17px;flex:none}
 .vol input{width:84px;height:16px;margin:0;accent-color:#fff;cursor:pointer}
-.vol.glow{animation:glow 1.2s ease-in-out infinite;background:rgba(255,180,0,.25)}
-@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,180,0,.9)}50%{box-shadow:0 0 0 7px rgba(255,180,0,0)}}
+.vol.glow{animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{0%,100%{background:rgba(255,180,0,.08);box-shadow:0 0 4px 0 rgba(255,180,0,.15)}50%{background:rgba(255,180,0,.28);box-shadow:0 0 16px 3px rgba(255,180,0,.55)}}
 @media(max-width:560px){.menubar .opt{display:none}.vol input{width:64px}}
 .volhint{position:absolute;top:36px;right:150px;z-index:9;background:var(--amber);color:#3b2a00;font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.3);display:none;white-space:nowrap}
 .volhint::before{content:"";position:absolute;top:-6px;right:22px;border:6px solid transparent;border-top:0;border-bottom-color:var(--amber)}
@@ -426,12 +426,12 @@ bash build.sh --install</code></pre>
     setTimeout(() => $("volhint").classList.remove("on"), 6000);
   }
   // Like the app's "Raise Mac volume" setting: the bell starts quiet and rises to the chosen
-  // level over 5 seconds (the app defaults to 10; shorter suits a web demo). Moving the slider yourself ends the ramp.
+  // level over 10 seconds, the app's default. Moving the slider yourself ends the ramp.
   let target = 60, ramp = null;
   function showVol(v) { $("vslider").value = Math.round(v); setVolIcon(v); }
   function startRamp() {
     stopRamp();
-    const from = target * 0.15, t0 = now(), dur = 5000;
+    const from = target * 0.15, t0 = now(), dur = 10000;
     bell.volume = from / 100; showVol(from);
     ramp = setInterval(() => {
       const k = Math.min(1, (now() - t0) / dur), v = from + (target - from) * k;
