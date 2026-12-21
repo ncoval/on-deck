@@ -101,19 +101,13 @@ nav .links a:hover{opacity:1}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 0 18px}
 .ctl button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:600 15px Figtree,system-ui,sans-serif;cursor:pointer}
 .ctl button:hover{background:rgba(255,255,255,.22)}
-.vol{position:relative;display:grid;place-items:center;width:26px;height:22px;border:0;border-radius:6px;background:transparent;color:#fff;cursor:pointer;padding:0}
-.vol svg{width:17px;height:17px}
-.vol:hover,.vol[aria-expanded=true]{background:rgba(255,255,255,.22)}
-.vol.glow{animation:glow 1.2s ease-in-out infinite}
+.vol{display:flex;align-items:center;gap:6px;padding:2px 8px;border-radius:7px;color:#fff}
+.vol svg{width:17px;height:17px;flex:none}
+.vol input{width:84px;height:16px;margin:0;accent-color:#fff;cursor:pointer}
+.vol.glow{animation:glow 1.2s ease-in-out infinite;background:rgba(255,180,0,.25)}
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,180,0,.9)}50%{box-shadow:0 0 0 7px rgba(255,180,0,0)}}
-.volpop{position:absolute;top:34px;right:max(8px,min(100px,6%));width:min(250px,80%);z-index:9;background:rgba(246,246,250,.94);color:#14161a;border-radius:14px;padding:12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.35);backdrop-filter:blur(20px);display:none}
-.volpop.on{display:block}
-.volpop b{font-size:13px}
-.volpop .sl{display:flex;align-items:center;gap:8px;margin:8px 0 4px;color:#5b6270}
-.volpop .sl svg{width:16px;height:16px;flex:none}
-.volpop input{flex:1;accent-color:var(--blue);height:24px}
-.volpop small{font-size:12px;color:#5b6270}
-.volhint{position:absolute;top:36px;right:118px;z-index:9;background:var(--amber);color:#3b2a00;font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.3);display:none;white-space:nowrap}
+@media(max-width:560px){.menubar .opt{display:none}.vol input{width:64px}}
+.volhint{position:absolute;top:36px;right:150px;z-index:9;background:var(--amber);color:#3b2a00;font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.3);display:none;white-space:nowrap}
 .volhint::before{content:"";position:absolute;top:-6px;right:22px;border:6px solid transparent;border-top:0;border-bottom-color:var(--amber)}
 .volhint.on{display:block;animation:drop .4s ease}
 .menubar{z-index:8}
@@ -225,21 +219,16 @@ footer a{color:#fff}
           <path d="M0 200 C150 150 260 190 400 160 S650 120 800 170 V300 H0Z" fill="#5a3470" opacity=".8"/>
           <path d="M0 250 C200 220 330 250 500 230 S720 215 800 235 V300 H0Z" fill="#2c1d45"/>
         </svg>
-        <div class="menubar"><span></span><span>Finder</span><span style="font-weight:500">File</span><span style="font-weight:500">Edit</span>
+        <div class="menubar"><span></span><span>Finder</span><span class="opt" style="font-weight:500">File</span><span class="opt" style="font-weight:500">Edit</span>
           <div class="r">
-            <button class="vol" id="vol" aria-label="Demo volume" aria-expanded="false" aria-controls="volpop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z" fill="currentColor"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M19 5a10 10 0 0 1 0 14"/></svg></button>
+            <div class="vol" id="vol" title="Demo volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z" fill="currentColor"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M19 5a10 10 0 0 1 0 14"/></svg><input type="range" id="vslider" min="0" max="100" value="60" aria-label="Demo volume"></div>
             <svg class="bell" id="mbell" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
             <span id="clock"></span>
           </div>
         </div>
         <div class="window" aria-hidden="true"><div class="lines"><b style="width:40%"></b><b></b><b style="width:85%"></b><b style="width:70%"></b><b></b><b style="width:55%"></b></div></div>
         <div id="stack"></div>
-        <div class="volpop" id="volpop" role="dialog" aria-label="Demo volume">
-          <b>Sound</b>
-          <div class="sl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 5L6 9H2v6h4l5 4z"/></svg><input type="range" id="vslider" min="0" max="100" value="60" aria-label="Demo volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 5L6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div>
-          <small>Volume for this demo only. The bell rises to this level over 5 seconds, like the app (which defaults to 10). Drag to 0 to mute.</small>
-        </div>
-        <div class="volhint" id="volhint">Too loud? Adjust the volume here</div>
+        <div class="volhint" id="volhint">Too loud? Slide to adjust</div>
         <div class="bw" id="bw" aria-hidden="true">
           <div class="bar"><i class="tl" style="background:#ff5f57"></i><i class="tl" id="bwmin" style="background:#febc2e"></i><i class="tl" style="background:#28c840"></i><div class="url" id="bwurl"></div></div>
           <div class="bwbody" id="bwbody"></div>
@@ -430,7 +419,6 @@ bash build.sh --install</code></pre>
   // The menu bar speaker: glows (with a hint) the first time the bell starts, so visitors
   // see they can turn it down. Clicking it opens a macOS-style Sound slider.
   function showHint() {
-    if ($("volpop").classList.contains("on")) return;
     $("vol").classList.add("glow");
     if (hinted) return;
     hinted = true;
@@ -456,19 +444,7 @@ bash build.sh --install</code></pre>
     $("vol").querySelector(".w1").style.opacity = v > 0 ? 1 : 0;
     $("vol").querySelector(".w2").style.opacity = v > 50 ? 1 : 0;
   }
-  $("vol").addEventListener("click", e => {
-    e.stopPropagation();
-    const open = !$("volpop").classList.contains("on");
-    $("volpop").classList.toggle("on", open);
-    $("vol").setAttribute("aria-expanded", open);
-    $("vol").classList.remove("glow"); $("volhint").classList.remove("on");
-    if (open) $("vslider").focus();
-  });
-  $("vslider").addEventListener("input", e => { clearInterval(ramp); ramp = null; target = +e.target.value; bell.volume = target / 100; setVolIcon(target); });
-  document.addEventListener("click", e => {
-    if (!e.target.closest("#volpop") && !e.target.closest("#vol")) { $("volpop").classList.remove("on"); $("vol").setAttribute("aria-expanded", "false"); }
-  });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") $("volpop").classList.remove("on"); });
+  $("vslider").addEventListener("input", e => { $("vol").classList.remove("glow"); $("volhint").classList.remove("on"); clearInterval(ramp); ramp = null; target = +e.target.value; bell.volume = target / 100; setVolIcon(target); });
 
   function add(secondsUntilStart, idx) {
     const s = samples[(idx ?? next++) % samples.length];
