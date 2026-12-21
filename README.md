@@ -50,7 +50,7 @@ People whose day is a stack of video calls and who do focused work in between: m
 - **Drops in from the top center** of the screen with a slow, smooth animation. It floats above full-screen apps and appears on every Space, but it never steals keyboard focus from what you're typing.
 - **Live countdown** ("Starts in 12:34") that updates every second.
 - **Names the platform**: "Join Google Meet", "Join Zoom", "Join Microsoft Teams", Webex, GoTo Meeting, Whereby, Slack huddles, Amazon Chime, BlueJeans, FaceTime, or the link's website for anything else.
-- **One-click Join.** Zoom and Teams links open straight in their desktop apps when installed. Everything else opens in your browser. Clicking Join also closes the card.
+- **One-click Join.** Zoom and Teams links open straight in their desktop apps when installed. Everything else opens in your browser. Clicking Join also closes the card, and tucks away any other open reminders so you can join in peace: each comes back at its own 2-minute mark (or at its start, if that mark has passed).
 - **Phone dial-in.** When an invite has a dial-in number (from the conference data, the location or the invite text), a chip and a **Call** button hand it to the Phone app with the PIN already appended, and copy it to the clipboard.
 - **Who's coming.** Attendees appear with initials avatars, organizer first and in bold. With more than five people the list goes to two columns. Long lists scroll, with a fade and a "Scroll for N more" hint so you can see there's more.
 - **Invite notes.** The card shows a clean snippet of the description, with the Zoom/Teams/Meet boilerplate removed. **Show details** expands the full invite, and its links are clickable.

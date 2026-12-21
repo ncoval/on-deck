@@ -4,6 +4,14 @@ All notable changes to On Deck. The version numbers before 1.0.0 were assigned a
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.0] - 2026-12-21
+
+### Changed
+- **Join clears the way.** Joining one meeting now also hides the other open reminders, so nothing rings over your call. Each comes back at its own 2-minute mark with the bell; one already inside its last 2 minutes comes back quietly at its start time; one that has already started is closed. (Asked for: "If I click Join for one of them, does that dismiss all the reminders on my screen?")
+
+### Added
+- Website at [ncoval.github.io/on-deck](https://ncoval.github.io/on-deck/) with a live demo of the card, the real bell (ramping up from silence over 10 seconds, with a menu-bar volume slider), a join animation, and a copyable install prompt for AI agents.
+
 ## [1.0.0] - 2026-12-21
 
 First public release.

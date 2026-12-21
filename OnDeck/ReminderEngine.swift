@@ -332,8 +332,31 @@ final class ReminderEngine: ObservableObject {
     }
 
     /// Opens the meeting link (in the Zoom/Teams app when possible) and closes the card.
+    /// Opens the meeting and closes its card for good. Any other open cards get out of the
+    /// way so you can join in peace, without being lost:
+    /// - one whose 2-minute alarm is still ahead hides and comes back at that mark, with the bell;
+    /// - one already inside its 2 minutes hides silently and comes back at its start time;
+    /// - one that has already started is closed, since you chose to join this one instead.
     func join(_ m: Meeting) {
         if let url = m.joinURL { MeetingOpener.open(url, provider: m.provider) }
+        let now = Date()
+        let all = meetings + testMeetings
+        for id in Array(panels.keys) where id != m.id {
+            guard let other = all.first(where: { $0.id == id }) else { continue }
+            let alarmAt = other.start.addingTimeInterval(-Config.chimeLeadSeconds)
+            if now < alarmAt {
+                snoozedUntil[id] = alarmAt
+            } else if now < other.start {
+                silenced.insert(id)
+                snoozedUntil[id] = other.start
+            } else {
+                dismissed[id] = other.end
+                snoozedUntil[id] = nil
+                silenced.remove(id)
+            }
+            closePanel(id)
+        }
+        saveDismissed()
         dismissForGood(m)
     }
 

@@ -77,7 +77,7 @@ This builds `On Deck.app`, copies it to **/Applications**, and opens it. A bell 
 |---|---|
 | Reminder time | Uses the event's Google Calendar popup reminder (the earliest one if there are several). If there's none, it uses 15 min before. It's capped at 60 min so a "1 day before" reminder doesn't sit on screen all day. |
 | The card | Drops in slowly at the top center. It stays until you act on it, and it floats over full-screen apps and appears on every desktop. Several meetings stack. |
-| **Join** | Zoom and Teams links open in their apps. Google Meet opens in your browser, because Meet has no Mac app. Clicking Join also closes the reminder. |
+| **Join** | Zoom and Teams links open in their apps. Google Meet opens in your browser, because Meet has no Mac app. Clicking Join also closes the reminder. Other open reminders hide and come back at their own 2-minute mark (or at their start time, without the bell, if that mark has passed); ones already started are closed. |
 | **Snooze** | Clicking it snoozes until 2 min before. The arrow offers 5 or 10 min before. Options that have already passed are hidden. |
 | **Play 2-minute alarm** checkbox | Checked by default. If you leave it checked and click **Dismiss** early, the card hides and comes back at 2 min before with the sound. Uncheck it, then Dismiss, to close the reminder for good. |
 | **Dismiss** after the 2-minute mark | Closes the reminder for good and stops the sound. |
