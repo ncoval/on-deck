@@ -237,7 +237,7 @@ footer a{color:#fff}
         <div class="volpop" id="volpop" role="dialog" aria-label="Demo volume">
           <b>Sound</b>
           <div class="sl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 5L6 9H2v6h4l5 4z"/></svg><input type="range" id="vslider" min="0" max="100" value="60" aria-label="Demo volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 5L6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div>
-          <small>Volume for this demo only. The bell rises to this level over 10 seconds, like the app. Drag to 0 to mute.</small>
+          <small>Volume for this demo only. The bell rises to this level over 5 seconds, like the app (which defaults to 10). Drag to 0 to mute.</small>
         </div>
         <div class="volhint" id="volhint">Too loud? Adjust the volume here</div>
         <div class="bw" id="bw" aria-hidden="true">
@@ -438,12 +438,12 @@ bash build.sh --install</code></pre>
     setTimeout(() => $("volhint").classList.remove("on"), 6000);
   }
   // Like the app's "Raise Mac volume" setting: the bell starts quiet and rises to the chosen
-  // level over 10 seconds (the app's default). Moving the slider yourself ends the ramp.
+  // level over 5 seconds (the app defaults to 10; shorter suits a web demo). Moving the slider yourself ends the ramp.
   let target = 60, ramp = null;
   function showVol(v) { $("vslider").value = Math.round(v); setVolIcon(v); }
   function startRamp() {
     stopRamp();
-    const from = target * 0.15, t0 = now(), dur = 10000;
+    const from = target * 0.15, t0 = now(), dur = 5000;
     bell.volume = from / 100; showVol(from);
     ramp = setInterval(() => {
       const k = Math.min(1, (now() - t0) / dur), v = from + (target - from) * k;
