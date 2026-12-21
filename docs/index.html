@@ -58,9 +58,54 @@ nav .links a:hover{opacity:1}
 .desk .hills{position:absolute;left:0;bottom:0;width:100%;height:46%}
 .menubar{position:absolute;top:0;left:0;right:0;height:28px;background:rgba(20,18,40,.35);backdrop-filter:blur(10px);display:flex;align-items:center;gap:16px;padding:0 14px;font-size:13px;font-weight:600;color:#fff}
 .menubar .r{margin-left:auto;display:flex;gap:14px;align-items:center}
-.menubar .bell{width:16px;height:16px;position:relative}
-.menubar .bell i{position:absolute;top:-2px;right:-3px;width:7px;height:7px;border-radius:50%;background:var(--red);display:none}
-.menubar .bell.on i{display:block}
+.mb{position:relative;display:grid;place-items:center;width:30px;height:22px;border:0;border-radius:6px;background:transparent;color:#fff;cursor:pointer;padding:0}
+.mb svg{width:16px;height:16px}
+.mb:hover,.mb[aria-expanded=true]{background:rgba(255,255,255,.25)}
+.mb i{position:absolute;top:1px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red);display:none}
+.mb.on i{display:block}
+.mb.hint{animation:glow 3.2s ease-in-out infinite}
+.mbtip{position:absolute;top:36px;right:96px;z-index:9;background:#fff;color:#14161a;font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.3);white-space:nowrap;display:none}
+.mbtip::before{content:"";position:absolute;top:-6px;right:14px;border:6px solid transparent;border-top:0;border-bottom-color:#fff}
+.mbtip.on{display:block}
+/* the bell's menu (mirrors MenuContentView.swift) */
+.menu{position:absolute;top:32px;right:70px;width:min(320px,calc(100% - 16px));max-height:calc(100% - 40px);overflow:auto;z-index:9;background:rgba(246,246,248,.97);color:#1d1d1f;border-radius:12px;padding:14px;font-size:13px;line-height:1.35;box-shadow:0 18px 50px rgba(0,0,0,.4);display:none;text-align:left}
+.menu.on{display:block}
+.menu hr{border:0;border-top:1px solid #dcdce0;margin:11px 0}
+.menu .hd{display:flex;align-items:center;gap:7px;font-weight:700;font-size:14px}
+.menu .hd svg{width:15px;height:15px;color:var(--blue)}
+.menu .cap{font-size:10.5px;font-weight:700;color:#86868b;letter-spacing:.02em}
+.menu .seg{display:inline-flex;background:#e3e3e8;border-radius:7px;padding:2px;margin-left:auto}
+.menu .seg button{border:0;background:transparent;font:500 11.5px Figtree,system-ui,sans-serif;padding:3px 8px;border-radius:5px;cursor:pointer;color:#1d1d1f}
+.menu .seg button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.menu .row1{display:flex;align-items:center;gap:8px}
+.menu .day{font-size:10.5px;font-weight:700;color:#aeaeb2;margin:8px 0 4px}
+.menu .ev{display:grid;grid-template-columns:64px 9px minmax(0,1fr) auto;gap:8px;align-items:start;padding:4px 0}
+.menu .ev .t{font-variant-numeric:tabular-nums;white-space:nowrap}
+.menu .fb{color:#aeaeb2;font-size:11px}
+.menu .dot{width:9px;height:9px;border-radius:50%;margin-top:4px}
+.menu .ev b{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu .ev small{display:block;margin:0;color:#86868b;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu .ev.off{opacity:.5}
+.menu input[type=checkbox]{width:14px;height:14px;margin:2px 0 0;accent-color:var(--blue)}
+.menu label{display:flex;align-items:center;gap:7px;margin:5px 0}
+.menu .upd{font-size:11px;color:#aeaeb2;margin-top:6px}
+.menu .exp{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;font:600 13px Figtree,system-ui,sans-serif;color:inherit;padding:0;cursor:pointer}
+.menu .exp span{margin-left:auto;font-weight:400;font-size:11.5px;color:#86868b}
+.menu .cal{padding-left:2px}
+.menu .cal .dot{margin:0}
+.menu .cal.dis{color:#aeaeb2}
+.menu .sl{display:flex;align-items:center;gap:8px;margin:6px 0}
+.menu .sl input{flex:1;accent-color:var(--blue)}
+.menu .sl output{width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.menu .ind{padding-left:21px}
+.menu .days{display:flex;gap:4px;margin:6px 0}
+.menu .days span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:700;background:#e3e3e8}
+.menu .days span.on{background:var(--blue);color:#fff}
+.menu .tm{display:inline-block;background:#fff;border:1px solid #d2d2d7;border-radius:5px;padding:1px 6px}
+.menu .btns{display:flex;gap:6px;align-items:center}
+.menu .btns button{border:1px solid #d2d2d7;background:#fff;border-radius:6px;font:500 12.5px Figtree,system-ui,sans-serif;padding:3px 10px;cursor:pointer;color:#1d1d1f}
+.menu .btns .q{margin-left:auto}
+.menu .so{color:var(--blue);font-size:11.5px;margin-top:8px;display:block}
 .window{position:absolute;left:7%;top:22%;width:58%;height:56%;border-radius:12px;background:rgba(255,255,255,.9);box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .window::before{content:"";position:absolute;left:12px;top:12px;width:52px;height:12px;background:radial-gradient(circle at 6px 6px,#ff5f57 5px,transparent 6px),radial-gradient(circle at 26px 6px,#febc2e 5px,transparent 6px),radial-gradient(circle at 46px 6px,#28c840 5px,transparent 6px)}
 .window .lines{position:absolute;left:24px;right:24px;top:44px;display:grid;gap:10px}
@@ -106,7 +151,7 @@ nav .links a:hover{opacity:1}
 .vol input{width:84px;height:16px;margin:0;accent-color:#fff;cursor:pointer}
 .vol.glow{animation:glow 3.2s ease-in-out infinite}
 @keyframes glow{0%,100%{background:rgba(255,180,0,.08);box-shadow:0 0 4px 0 rgba(255,180,0,.15)}50%{background:rgba(255,180,0,.28);box-shadow:0 0 16px 3px rgba(255,180,0,.55)}}
-@media(max-width:560px){.menubar .opt{display:none}.vol input{width:64px}}
+@media(max-width:560px){.menubar .opt{display:none}.vol input{width:64px}.menu{right:8px}.mbtip{right:8px;white-space:normal;max-width:220px}.mbtip::before{right:84px}}
 .volhint{position:absolute;top:36px;right:150px;z-index:9;background:var(--amber);color:#3b2a00;font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.3);display:none;white-space:nowrap}
 .volhint::before{content:"";position:absolute;top:-6px;right:22px;border:6px solid transparent;border-top:0;border-bottom-color:var(--amber)}
 .volhint.on{display:block;animation:drop .4s ease}
@@ -222,12 +267,14 @@ footer a{color:#fff}
         <div class="menubar"><span></span><span>Finder</span><span class="opt" style="font-weight:500">File</span><span class="opt" style="font-weight:500">Edit</span>
           <div class="r">
             <div class="vol" id="vol" title="Demo volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z" fill="currentColor"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M19 5a10 10 0 0 1 0 14"/></svg><input type="range" id="vslider" min="0" max="100" value="60" aria-label="Demo volume"></div>
-            <svg class="bell" id="mbell" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <button class="mb" id="mbell" aria-label="On Deck menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></button>
             <span id="clock"></span>
           </div>
         </div>
         <div class="window" aria-hidden="true"><div class="lines"><b style="width:40%"></b><b></b><b style="width:85%"></b><b style="width:70%"></b><b></b><b style="width:55%"></b></div></div>
         <div id="stack"></div>
+        <div class="mbtip" id="mbtip">On Deck lives here, in your menu bar. Click the bell.</div>
+        <div class="menu" id="menu" role="dialog" aria-label="On Deck menu"></div>
         <div class="volhint" id="volhint">Too loud? Slide to adjust</div>
         <div class="bw" id="bw" aria-hidden="true">
           <div class="bar"><i class="tl" style="background:#ff5f57"></i><i class="tl" id="bwmin" style="background:#febc2e"></i><i class="tl" style="background:#28c840"></i><div class="url" id="bwurl"></div></div>
@@ -607,7 +654,73 @@ bash build.sh --install</code></pre>
   const tick = () => { $("clock").textContent = new Date().toLocaleTimeString([], { weekday: "short", hour: "numeric", minute: "2-digit" }); if (meetings.length) render(false); };
   setInterval(tick, 1000);
   tick();
-  setTimeout(() => add(14 * 60 + 52, 0), 600);
+  // ---------- the bell's menu ----------
+  // A recreation of the real menu (MenuContentView.swift) with sample meetings and calendars.
+  const cals = [
+    { n: "Work", c: "#039be5", mine: 1, on: 1 }, { n: "Team calendar", c: "#7986cb", mine: 1, on: 1 },
+    { n: "Personal", c: "#33b679", mine: 1, on: 0 }, { n: "Product launches", c: "#f4511e", mine: 0, on: 1 },
+    { n: "Family", c: "#8e24aa", mine: 0, on: 0 }, { n: "Office holidays", c: "#f6bf26", mine: 0, on: 0, fb: 1 },
+  ];
+  const evs = [ // [minutes from now, length, title, calendar index, repeats, alerts on]
+    [14.9, 30, "Q1 roadmap review", 1, 0, 1], [95, 45, "Customer call: onboarding feedback", 0, 0, 1],
+    [185, 30, "Design crit", 1, 1, 1], [300, 25, "1:1 with Jordan", 0, 1, 0],
+    [1440 + 30, 15, "Daily standup", 1, 1, 1], [1440 + 120, 60, "Launch readiness", 3, 0, 1],
+    [2880 + 60, 30, "Hiring sync", 0, 1, 1], [4320 + 90, 60, "Quarterly planning", 0, 0, 1],
+  ];
+  const ui = { range: 0, cals: false };
+  const dayName = d => { const t = new Date(); t.setHours(0, 0, 0, 0); const k = Math.round((new Date(d).setHours(0, 0, 0, 0) - t) / 864e5);
+    return k === 0 ? "TODAY" : k === 1 ? "TOMORROW" : new Date(d).toLocaleDateString([], { weekday: "long", month: "short", day: "numeric" }).toUpperCase(); };
+  function menuHTML() {
+    const lim = [1440, 4320, 10080][ui.range], base = Math.ceil(now() / 300000) * 300000;
+    let last = "", rows = "";
+    evs.filter(e => e[0] < lim).forEach(([m, len, title, ci, rep, on]) => {
+      const t = Math.round((base + m * 60000) / 300000) * 300000, dn = dayName(t), c = cals[ci];
+      if (dn !== last) { rows += `<div class="day">${dn}</div>`; last = dn; }
+      rows += `<div class="ev${on ? "" : " off"}"><span class="t">${fmt(t)}</span><span class="dot" style="background:${c.c}"></span>
+        <div><b>${esc(title)}${rep ? " ↻" : ""}</b><small>${on ? "Reminder at " + fmt(t - (m < 20 ? 15 : 10) * 60000) : rep ? "Alerts off for this series" : "Alert off"} · ${esc(c.n)}</small></div>
+        <input type="checkbox" ${on ? "checked" : ""} aria-label="Alerts for ${esc(title)}"></div>`;
+    });
+    const calRows = (mine) => cals.filter(c => !!c.mine === mine).map(c =>
+      `<label class="cal${c.fb ? " dis" : ""}"><input type="checkbox" ${c.on ? "checked" : ""} ${c.fb ? "disabled" : ""}><span class="dot" style="background:${c.c}"></span>${esc(c.n)}${c.fb ? " <span class='fb'>free/busy only</span>" : ""}</label>`).join("");
+    const on = cals.filter(c => c.on).length;
+    return `<div class="hd">${icon('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>')}On Deck</div><hr>
+      <div class="row1"><span class="cap">COMING UP</span><span class="seg">${["24 hours", "3 days", "Week"].map((r, i) => `<button data-r="${i}" class="${i === ui.range ? "on" : ""}">${r}</button>`).join("")}</span></div>
+      ${rows}<div class="upd">Updated ${fmt(base - 300000)}</div><hr>
+      <button class="exp" data-x="cals">${ui.cals ? "▾" : "▸"} Calendars <span>${on} of ${cals.length} on</span></button>
+      ${ui.cals ? `<div class="day">MY CALENDARS</div>${calRows(true)}<div class="day">SHARED WITH ME</div>${calRows(false)}` : ""}<hr>
+      <label><input type="checkbox">Only meetings with other people or a link</label>
+      <div class="sl">Alarm volume <input type="range" value="70" aria-label="Alarm volume"> ▶</div>
+      <label><input type="checkbox" checked>Raise Mac volume when the alarm starts</label>
+      <div class="ind"><div class="sl">Up to <input type="range" value="75" aria-label="Up to"><output>75%</output></div>
+        <div class="sl">Over <input type="range" value="0" aria-label="Over"><output>10s</output></div>
+        <label><input type="checkbox" checked>Put my volume back afterwards</label></div>
+      <label><input type="checkbox" checked>Only alert during set hours</label>
+      <div class="ind"><div class="days">${"MTWTFSS".split("").map((d, i) => `<span class="${i < 5 ? "on" : ""}">${d}</span>`).join("")}</div>
+        From <span class="tm">8:00 AM</span> to <span class="tm">6:00 PM</span></div>
+      <label><input type="checkbox" checked>Open at login</label><hr>
+      <div class="btns"><button>Test reminder</button><button>Refresh</button><button class="q">Quit</button></div>
+      <span class="so">Sign out (you@example.com)</span>`;
+  }
+  const drawMenu = () => { $("menu").innerHTML = menuHTML(); };
+  function setMenu(open) {
+    $("menu").classList.toggle("on", open); $("mbell").setAttribute("aria-expanded", open);
+    $("mbtip").classList.remove("on"); $("mbell").classList.remove("hint");
+    if (open) drawMenu();
+  }
+  $("mbell").addEventListener("click", e => { e.stopPropagation(); clicked = true; setMenu(!$("menu").classList.contains("on")); });
+  $("menu").addEventListener("click", e => {
+    e.stopPropagation();
+    const r = e.target.closest("[data-r]"), x = e.target.closest("[data-x]");
+    if (r) { ui.range = +r.dataset.r; drawMenu(); }
+    if (x) { ui.cals = !ui.cals; drawMenu(); }
+  });
+  document.addEventListener("click", e => { if (!e.target.closest("#menu")) setMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+  window.onDeckMenu = (range, calsOpen) => { ui.range = range; ui.cals = calsOpen; setMenu(true); };
+
+  // First impression: point at the bell, then drop in the first reminder.
+  $("mbtip").classList.add("on"); $("mbell").classList.add("hint");
+  setTimeout(() => { $("mbtip").classList.remove("on"); add(14 * 60 + 52, 0); }, 2600);
 }
 </script>
 </body>

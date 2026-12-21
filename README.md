@@ -8,10 +8,21 @@ The card is persistent, not invasive. It covers a strip at the top of your scree
 
 It's free, open source, and runs entirely on your Mac. There's no server, no account and no tracking. It talks only to Google, using read-only access that you grant.
 
-![An On Deck reminder card at the top of a Mac screen: "Starts in 1:58 · Google Meet", Q1 roadmap review, attendees, and Join, Snooze and Dismiss buttons, with a second meeting stacked below as a one-line strip](docs/images/reminder-stack.png)
+![A Mac screen with the On Deck bell in the menu bar, labeled "Lives in your menu bar", and an On Deck reminder card below it: "Starts in 2:00 · Google Meet", Q1 roadmap review, attendees, and Join, Snooze and Dismiss buttons, with a second meeting stacked below as a one-line strip](docs/images/reminder-stack.png)
 
 <p align="center"><img src="docs/images/reminder-late.png" width="49%" alt="The same card turned red: Started 3 min ago, with a progress bar over the meeting time"></p>
 <p align="center"><em>Two minutes out, with a second meeting stacked below (top), and the card once the meeting has started (bottom). Shown in the <a href="https://ncoval.github.io/on-deck/">website demo</a>, which recreates the app's card with sample meetings. Try it there, with sound.</em></p>
+
+### It lives in your menu bar
+
+On Deck has no window and no Dock icon. It's a bell in your menu bar. Click it to see what's coming up, pick which calendars to watch, and set the alarm and the hours you want alerts. The cards are the only other thing it ever shows.
+
+<p align="center">
+  <img src="docs/images/menu-upcoming.png" width="45%" alt="The On Deck menu open under the menu bar bell: Coming up for the next 3 days grouped by day, each meeting with its time, calendar color, repeat icon, reminder time and an alert checkbox, followed by the settings">
+  &nbsp;
+  <img src="docs/images/menu-calendars.png" width="45%" alt="The same menu showing 24 hours, with the Calendars section expanded: My calendars and Shared with me checkbox lists, and a free/busy-only calendar greyed out">
+</p>
+<p align="center"><em>Left: the next 3 days, with alerts turned off for one repeating meeting. Right: the next 24 hours, with the calendar picker open. Recreated in the <a href="https://ncoval.github.io/on-deck/">website demo</a> with sample calendars (click the bell there).</em></p>
 
 ---
 
