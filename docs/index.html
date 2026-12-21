@@ -596,7 +596,7 @@ bash build.sh --install</code></pre>
     add(123);                                           // next meeting, bell at 2:00
   }
 
-  const reset = (sec, sound) => { stopFlow(); meetings = []; next = 0; add(sec, 0); if (sound) ding(); };
+  const reset = (sec, sound) => { stopFlow(); meetings = []; next = 1; add(sec, 0); if (sound) ding(); };
   $("b15").addEventListener("click", () => { clicked = true; reset(14 * 60 + 52); });
   // Starts 3 seconds before the 2-minute mark, so you see the countdown reach 2:00 and the bell start.
   $("b2").addEventListener("click", () => reset(123, true));

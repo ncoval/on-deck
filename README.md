@@ -2,23 +2,16 @@
 
 **A meeting reminder for the Mac that you can't miss, and that never takes over your screen.**
 
-On Deck is a small menu bar app that reads your Google Calendar and drops a large card down from the top of your screen before each meeting. The card shows a live countdown, who's coming and where you're joining, and it has a one-click **Join** button. Two minutes before the start, a soft bell loops until you act or the meeting begins. Once the meeting has started, the card turns red.
+On Deck is a small menu bar app that reads your Google Calendar and drops a card down from the top of your screen before each meeting. The card shows a live countdown, who's coming and where you're joining, and it has a one-click **Join** button. Two minutes before the start, a soft bell loops until you act or the meeting begins. Once the meeting has started, the card turns red.
 
 The card is persistent, not invasive. It covers a strip at the top of your screen and doesn't take your keyboard focus, so everything else stays visible and usable. You see what's coming up and can finish what you're doing before you hop on.
 
 It's free, open source, and runs entirely on your Mac. There's no server, no account and no tracking. It talks only to Google, using read-only access that you grant.
 
-```
- ┌──────────────────────────────────────────────────────────────┐
- │ [ Starts in 1:58 ]                                   2:00 PM │
- │ ▶ Google Meet  ☎ Dial-in +1 555-010-0199          to 2:30 PM │
- │ Weekly sync                                 ──────────────── │
- │ Agenda: wins, pipeline, open questions      12 people        │
- │ Show details ▾                             (A) Alex  (S) Sam │
- │ ☑ Play 2-minute alarm                                        │
- │ [Join Google Meet] [Call] [ Snooze | 2 min ▾ ]   [Dismiss ▾] │
- └──────────────────────────────────────────────────────────────┘
-```
+![An On Deck reminder card at the top of a Mac screen: "Starts in 1:58 · Google Meet", Q1 roadmap review, attendees, and Join, Snooze and Dismiss buttons, with a second meeting stacked below as a one-line strip](docs/images/reminder-stack.png)
+
+<p align="center"><img src="docs/images/reminder-late.png" width="49%" alt="The same card turned red: Started 3 min ago, with a progress bar over the meeting time"></p>
+<p align="center"><em>Two minutes out, with a second meeting stacked below (top), and the card once the meeting has started (bottom). Shown in the <a href="https://ncoval.github.io/on-deck/">website demo</a>, which recreates the app's card with sample meetings. Try it there, with sound.</em></p>
 
 ---
 
