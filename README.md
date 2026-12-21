@@ -1,8 +1,10 @@
 # On Deck
 
-**A meeting reminder for the Mac that you can't miss.**
+**A meeting reminder for the Mac that you can't miss, and that never takes over your screen.**
 
 On Deck is a small menu bar app that reads your Google Calendar and drops a large card down from the top of your screen before each meeting. The card shows a live countdown, who's coming and where you're joining, and it has a one-click **Join** button. Two minutes before the start, a soft bell loops until you act or the meeting begins. Once the meeting has started, the card turns red.
+
+The card is persistent, not invasive. It covers a strip at the top of your screen and doesn't take your keyboard focus, so everything else stays visible and usable. You see what's coming up and can finish what you're doing before you hop on.
 
 It's free, open source, and runs entirely on your Mac. There's no server, no account and no tracking. It talks only to Google, using read-only access that you grant.
 
@@ -29,8 +31,9 @@ The usual fixes don't work well either:
 - **More notifications** (1 day, 1 hour, 10 minutes, 5 minutes) teach you to ignore all of them.
 - **A phone alarm** has no idea which meeting it is, where the link is, or whether the meeting moved.
 - **Keeping the calendar open** in a tab works until you go full screen.
+- **Full-screen reminders**, the approach most alternatives take, go too far the other way. They cover everything you're working on the moment they fire, so you can't finish the sentence, send the message or save the file before you go.
 
-On Deck takes a different approach. It shows **one reminder per meeting** that you can't overlook, that **stays until you deal with it**, and that **gets more urgent as the start time gets closer**:
+On Deck sits in between, and that's the reason it exists. It shows **one reminder per meeting** that you can't overlook, that **stays until you deal with it**, that **never takes over your screen**, and that **gets more urgent as the start time gets closer**:
 
 1. **Early heads-up.** At your normal reminder time (from Google Calendar), a card slides down over whatever you're doing, including full-screen apps, on every desktop.
 2. **Last call.** At 2 minutes before the start, a gentle bell starts looping. It's loud enough to pull you out of focus, but soft enough that you won't jump. On Deck can raise your Mac's volume for it (and unmute) if you left the Mac quiet.
