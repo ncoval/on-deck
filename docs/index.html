@@ -195,6 +195,7 @@ footer a{color:#fff}
         <button id="b2">2 min before (bell)</button>
         <button id="blate">Meeting started</button>
         <button id="bmore">Add another meeting</button>
+        <button id="bsnd" aria-label="Turn the demo's bell sound on or off">Sound on</button>
       </div>
     </div>
   </div>
@@ -211,7 +212,7 @@ footer a{color:#fff}
       <h3 style="margin-bottom:18px">It gets more insistent only as it needs to</h3>
       <div class="steps">
         <div class="step" style="--c:var(--blue)"><em>At the reminder time</em><p>The card drops in from the top of the screen, using the event's own Google Calendar reminder (or 15 minutes before). It floats over everything, on every desktop, until you act.</p></div>
-        <div class="step" style="--c:var(--amber)"><em>2 minutes before</em><p>A soft bell loops until the start, even with the screen locked. It can raise your Mac's volume if it's down, and put it back afterwards.</p></div>
+        <div class="step" style="--c:var(--amber)"><em>2 minutes before</em><p>A soft bell loops until the start, even with the screen locked. Press "2 min before" in the demo above to hear it. It can raise your Mac's volume if it's down, and put it back afterwards.</p></div>
         <div class="step" style="--c:var(--red)"><em>Start time</em><p>Still not in? The card turns red and counts up: "Started 3 min ago". Join is still one click away.</p></div>
       </div>
     </div>
@@ -353,21 +354,22 @@ bash build.sh --install</code></pre>
     clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("on"), 2200);
   }
 
-  // A gentle synthesized bell (the real app plays a recorded one).
-  let ctx = null;
-  function ding() {
-    try {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      const t = ctx.currentTime;
-      [880, 1320, 1760].forEach((f, i) => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.frequency.value = f; o.type = "sine";
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(0.18 / (i + 1), t + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
-        o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 2.5);
-      });
-    } catch {}
+  // The real On Deck bell ("soft bell air" from Pixabay, the same file the app ships).
+  // Like the app, it loops from 2 minutes before until the start, then stops.
+  // Browsers only allow sound after a click, so it starts once the visitor has used the demo.
+  const bell = new Audio("chime.mp3");
+  bell.loop = true; bell.volume = 0.7; bell.preload = "auto";
+  let soundOn = true, clicked = false;
+  function ding() { clicked = true; updateBell(); }
+  function ringing() {
+    return meetings.some(m => { const left = (m.start - now()) / 1000; return left > 0 && left <= 120 && m.alarm; });
+  }
+  function updateBell() {
+    const on = soundOn && clicked && ringing();
+    if (on && bell.paused) bell.play().catch(() => {});
+    if (!on && !bell.paused) { bell.pause(); bell.currentTime = 0; }
+    const b = $("bsnd");
+    if (b) b.textContent = soundOn ? (on ? "Sound on: ringing" : "Sound on") : "Sound off";
   }
 
   function add(secondsUntilStart, idx) {
@@ -442,6 +444,7 @@ bash build.sh --install</code></pre>
       });
     }
     $("mbell").classList.toggle("on", list.length > 0);
+    updateBell();
   }
 
   $("stack").addEventListener("click", e => {
@@ -453,7 +456,7 @@ bash build.sh --install</code></pre>
     e.stopPropagation();
     if (a === "expand") { focus = id; render(true); return; }
     if (a === "join") { toast(`Opening ${m.s.platform}…`); meetings = meetings.filter(x => x !== m); }
-    if (a === "snooze") { toast("Snoozed until 2 minutes before"); meetings = meetings.filter(x => x !== m); setTimeout(() => { meetings.push(m); focus = m.id; render(true); ding(); }, 4000); }
+    if (a === "snooze") { toast("Snoozed until 2 minutes before"); meetings = meetings.filter(x => x !== m); setTimeout(() => { m.start = now() + 120000; meetings.push(m); focus = m.id; render(true); ding(); }, 4000); }
     if (a === "dismiss") {
       const left = (m.start - now()) / 1000;
       meetings = meetings.filter(x => x !== m);
@@ -465,10 +468,12 @@ bash build.sh --install</code></pre>
   });
 
   const reset = (sec, sound) => { meetings = []; next = 0; add(sec, 0); if (sound) ding(); };
-  $("b15").addEventListener("click", () => reset(14 * 60 + 52));
+  $("b15").addEventListener("click", () => { clicked = true; reset(14 * 60 + 52); });
   $("b2").addEventListener("click", () => reset(118, true));
-  $("blate").addEventListener("click", () => reset(-185));
-  $("bmore").addEventListener("click", () => add(5 * 60 + 10 + 60 * meetings.length));
+  $("blate").addEventListener("click", () => { clicked = true; reset(-185); });
+  $("bmore").addEventListener("click", () => { clicked = true; add(5 * 60 + 10 + 60 * meetings.length); });
+  $("bsnd").addEventListener("click", () => { soundOn = !soundOn; clicked = true; updateBell(); });
+  $("stack").addEventListener("click", () => { clicked = true; }, true);
 
   const tick = () => { $("clock").textContent = new Date().toLocaleTimeString([], { weekday: "short", hour: "numeric", minute: "2-digit" }); if (meetings.length) render(false); };
   setInterval(tick, 1000);
