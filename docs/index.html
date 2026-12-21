@@ -425,13 +425,13 @@ bash build.sh --install</code></pre>
     $("volhint").classList.add("on");
     setTimeout(() => $("volhint").classList.remove("on"), 6000);
   }
-  // Like the app's "Raise Mac volume" setting: the bell starts quiet and rises to the chosen
+  // Like the app's "Raise Mac volume" setting: the bell starts silent and rises to the chosen
   // level over 10 seconds, the app's default. Moving the slider yourself ends the ramp.
   let target = 60, ramp = null;
   function showVol(v) { $("vslider").value = Math.round(v); setVolIcon(v); }
   function startRamp() {
     stopRamp();
-    const from = target * 0.15, t0 = now(), dur = 10000;
+    const from = 0, t0 = now(), dur = 10000;
     bell.volume = from / 100; showVol(from);
     ramp = setInterval(() => {
       const k = Math.min(1, (now() - t0) / dur), v = from + (target - from) * k;
