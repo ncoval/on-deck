@@ -1,0 +1,186 @@
+# On Deck
+
+**A meeting reminder for the Mac that you can't miss.**
+
+On Deck is a small menu bar app that reads your Google Calendar and drops a large card down from the top of your screen before each meeting. The card shows a live countdown, who's coming and where you're joining, and it has a one-click **Join** button. Two minutes before the start, a soft bell loops until you act or the meeting begins. Once the meeting has started, the card turns red.
+
+It's free, open source, and runs entirely on your Mac. There's no server, no account and no tracking. It talks only to Google, using read-only access that you grant.
+
+```
+ ┌──────────────────────────────────────────────────────────────┐
+ │ [ Starts in 1:58 ]                                   2:00 PM │
+ │ ▶ Google Meet  ☎ Dial-in +1 555-010-0199          to 2:30 PM │
+ │ Weekly sync                                 ──────────────── │
+ │ Agenda: wins, pipeline, open questions      12 people        │
+ │ Show details ▾                             (A) Alex  (S) Sam │
+ │ ☑ Play 2-minute alarm                                        │
+ │ [Join Google Meet] [Call] [ Snooze | 2 min ▾ ]   [Dismiss ▾] │
+ └──────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Why it exists
+
+Calendar notifications are built to be dismissed. They're a small grey banner in the corner that disappears after a few seconds and looks like every other notification. When you're deep in work, you swipe it away without reading it. Ten minutes later you're the person everyone is waiting for.
+
+The usual fixes don't work well either:
+
+- **More notifications** (1 day, 1 hour, 10 minutes, 5 minutes) teach you to ignore all of them.
+- **A phone alarm** has no idea which meeting it is, where the link is, or whether the meeting moved.
+- **Keeping the calendar open** in a tab works until you go full screen.
+
+On Deck takes a different approach. It shows **one reminder per meeting** that you can't overlook, that **stays until you deal with it**, and that **gets more urgent as the start time gets closer**:
+
+1. **Early heads-up.** At your normal reminder time (from Google Calendar), a card slides down over whatever you're doing, including full-screen apps, on every desktop.
+2. **Last call.** At 2 minutes before the start, a gentle bell starts looping. It's loud enough to pull you out of focus, but soft enough that you won't jump. On Deck can raise your Mac's volume for it (and unmute) if you left the Mac quiet.
+3. **You're late.** At the start time the card turns red, and a pulsing "Started 3 min ago" badge and a progress bar show how far into the meeting it is.
+
+At every stage the next action is one click away: **Join**, **Call**, **Snooze** or **Dismiss**.
+
+## Who it's for
+
+People whose day is a stack of video calls and who do focused work in between: managers, consultants, salespeople, engineers, founders. It's for anyone who has ever said "sorry, I lost track of time" at the start of a call.
+
+---
+
+## Features
+
+### The reminder card
+- **Drops in from the top center** of the screen with a slow, smooth animation. It floats above full-screen apps and appears on every Space, but it never steals keyboard focus from what you're typing.
+- **Live countdown** ("Starts in 12:34") that updates every second.
+- **Names the platform**: "Join Google Meet", "Join Zoom", "Join Microsoft Teams", Webex, GoTo Meeting, Whereby, Slack huddles, Amazon Chime, BlueJeans, FaceTime, or the link's website for anything else.
+- **One-click Join.** Zoom and Teams links open straight in their desktop apps when installed. Everything else opens in your browser. Clicking Join also closes the card.
+- **Phone dial-in.** When an invite has a dial-in number (from the conference data, the location or the invite text), a chip and a **Call** button hand it to the Phone app with the PIN already appended, and copy it to the clipboard.
+- **Who's coming.** Attendees appear with initials avatars, organizer first and in bold. With more than five people the list goes to two columns. Long lists scroll, with a fade and a "Scroll for N more" hint so you can see there's more.
+- **Invite notes.** The card shows a clean snippet of the description, with the Zoom/Teams/Meet boilerplate removed. **Show details** expands the full invite, and its links are clickable.
+- **Open in Google Calendar** button with the date on it, which opens the right Google account if you're signed in to several.
+- **Times at a glance**: start and end time, meeting length, and a progress bar once the meeting is under way.
+- **Turns red** when the meeting starts, with a pulsing "Started X min ago" badge.
+
+### The alarm
+- **Loops from 2 minutes before the start until the start**, then stops on its own.
+- **"Play 2-minute alarm" checkbox** on each card, on by default. If you dismiss the early card with the box checked, the card comes back at 2 minutes with the alarm. Uncheck it first to close the reminder for good.
+- **Raise Mac volume when the alarm starts**, optional and on by default: it ramps up gradually to a target you choose (default 75%) over a time you choose (10 s to 2 min), unmutes if needed, and never lowers a volume that's already higher. **Put my volume back afterwards** restores your earlier level, unless you changed it yourself while the alarm was ringing.
+- **Alarm volume** slider with a preview button.
+- **Stop alarm** button in the menu as an emergency off switch.
+- **Custom sound**: put a `chime.mp3`, `.m4a`, `.wav`, `.aiff` or `.caf` file in `~/Library/Application Support/OnDeck/` and reopen the app. No rebuild needed.
+
+### Snooze and dismiss
+- **Snooze** until 2, 5 or 10 minutes before the start. Choices that have already passed are hidden, and the button greys out when none are left.
+- **Dismiss** closes the card. When several cards are open, the ▾ next to it offers **Dismiss all**.
+- Dismissals are remembered, so a relaunch doesn't bring old cards back.
+
+### Several meetings at once
+- **Stacked cards**: the newest meeting gets the full card on top, and the others shrink to one-line summaries below it, each with its own Join and ✕. Click a summary to bring it to the top at full size.
+
+### Your calendars
+- **Google sign-in** through your browser, using your own Google Cloud OAuth client. On Deck asks for read-only access to your events and calendar list.
+- **Calendar picker**: choose any of your own calendars and any calendars **shared with you**. Free/busy-only calendars are shown but can't be selected, because they have no meeting details.
+- **Smart merging**: a meeting that shows up on several calendars gets one reminder. On Deck prefers the copy from your own calendar, because it has your RSVP and reminder settings.
+- **Skips what isn't a meeting**: all-day events, events you declined, cancelled events, and Focus time, Out of office, Working location and birthday blocks. You can also turn on "Only meetings with other people or a link".
+- **Reminder timing** comes from each event's own Google Calendar popup reminder (the earliest one if there are several), or the calendar's default. If there's none, it's 15 minutes before. Reminders are capped at 60 minutes, so a "1 day before" reminder doesn't sit on your screen all day.
+
+### The menu bar window
+- **Coming up**: your next meetings for **24 hours / 3 days / Week**, grouped by day, each with its calendar color, a repeat icon for recurring events, and when its reminder will fire.
+- **Per-event alert checkbox**: untick a meeting to silence it. For a repeating meeting, unticking silences the whole series.
+- **Alert hours**: only alert on chosen days and times (default Monday to Friday, 8 AM to 6 PM). Meetings outside those hours are dimmed in the list.
+- **Test reminder**: shows a fake meeting that starts in 2 min 15 s, so you can see the whole flow (card, then alarm, then red) in under three minutes.
+- **Open at login.**
+
+### Reliable by design
+- **Recomputed every second.** The app doesn't schedule one-off timers that can be lost. Once a second it works out from scratch which cards should be up and whether the alarm should ring. That's why it recovers on its own after sleep, a clock change, a moved meeting or a relaunch.
+- **Keeps the Mac awake** while a reminder is pending, so the alarm can sound even if you've stepped away. (With the lid closed the Mac sleeps anyway; that's a macOS limit.)
+- **Survives a locked screen.** The sound plays, and the card is still there when you unlock.
+- **Works offline** from the last calendar it fetched.
+- **One copy at a time.** Opening a new build quits the old one, so two alarms can never play at once.
+
+---
+
+## Install
+
+You need a Mac on macOS 14 (Sonoma) or later and about 15 minutes, most of which is a one-time Google step. Full Xcode is **not** required.
+
+```bash
+xcode-select --install          # Apple's free command line tools, once
+git clone https://github.com/ncoval/on-deck.git
+cd on-deck
+bash build.sh --install         # builds, copies to /Applications, opens it
+```
+
+Then follow **[SETUP.md](SETUP.md)** to create your own Google OAuth client (free; only you use it) and paste its ID and secret into `OnDeck/Config.swift`. That file is gitignored. The first build creates it from `templates/Config.example.swift`.
+
+You can try the app before setting up Google. Build it, click the bell in the menu bar, and press **Test reminder**.
+
+**Prefer to have an AI agent do it?** Point Claude Code, Codex, Cursor or a similar coding agent at this repository and say *"Install On Deck for me."* [AGENTS.md](AGENTS.md) walks the agent through the install, the Google setup (it'll pause for the parts only you can click) and common customizations.
+
+## Customize it
+
+On Deck is intentionally small (about 3,500 lines of Swift, no dependencies), so it's easy to make it yours:
+
+| Want to change… | Where |
+|---|---|
+| Default reminder time, 60-minute cap, alarm lead time (2 min), sync interval | `OnDeck/Config.swift` |
+| The sound | Drop a file in `~/Library/Application Support/OnDeck/`, or replace `OnDeck/chime.mp3` |
+| Which events are skipped | `CalendarAPI.makeMeeting` |
+| Video platforms and link detection | `Meeting.swift` (`MeetingLinkFinder`, `hostPlatform`) |
+| The card's look | `ReminderView.swift` |
+| Snooze choices | `SnoozeOption` in `ReminderEngine.swift` |
+
+Most settings (volume ramp, alert hours, calendars, alarm volume) don't need code. They're in the bell menu.
+
+## How it works
+
+```
+ Google Calendar API ──► CalendarAPI ──► [Meeting] ──► ReminderEngine (tick every 1 s)
+        ▲                                                 │            │          │
+   GoogleAuth (OAuth + PKCE,                     ReminderPanelController  ChimePlayer  VolumeRamp
+   refresh token in Keychain)                    + ReminderView (cards)   (alarm)      (osascript)
+                                                          ▲
+                                         MenuContentView (bell menu, settings)
+```
+
+| File | Role |
+|---|---|
+| `OnDeckApp.swift` | Entry point: menu bar icon, single-instance check, default settings |
+| `GoogleAuth.swift` | Browser sign-in with a loopback redirect and PKCE; Keychain storage |
+| `CalendarAPI.swift` | Reads calendars and events; decides what counts as a meeting; picks reminder times, links and dial-ins |
+| `Meeting.swift` | The `Meeting` model; platform detection; link and phone finders; opening Zoom/Teams natively; cleaning invite HTML |
+| `ReminderEngine.swift` | The once-a-second decision loop: cards, stacking, snooze, dismiss, alarm, stay-awake |
+| `ReminderPanelController.swift` | The floating, non-activating window and its animations |
+| `ReminderView.swift` | The card, in SwiftUI |
+| `ChimePlayer.swift` | Gapless looping alarm through AVAudioEngine |
+| `VolumeRamp.swift` | Gradual volume raise and restore |
+| `AlertHours.swift` | Days and hours when reminders may fire |
+| `MenuContentView.swift` | The bell menu |
+| `Config.swift` | Your OAuth client and behaviour knobs (gitignored) |
+
+A few design choices worth knowing:
+
+- **No Xcode, no dependencies.** `build.sh` compiles everything with `swiftc` from Apple's Command Line Tools. The Command Line Tools don't include the SwiftUI macro plugin, so the code uses `ObservableObject` and `@Published` instead of `@State`, `@Observable` or `#Preview`. An optional `OnDeck.xcodeproj` is included if you'd rather use Xcode.
+- **Privacy.** Only read-only Google scopes. The refresh token lives in your login Keychain. Nothing is sent anywhere except Google.
+- **Ad-hoc signing.** Builds are signed locally, not with an Apple Developer ID, so macOS asks once after each rebuild whether On Deck can use its Keychain item. Click **Always Allow**. On first launch you may also need **System Settings → Privacy & Security → Open Anyway**.
+- **Self-test.** `open -a "On Deck" --args --test-stack` shows two test cards, logs their positions (`log show --predicate 'eventMessage CONTAINS "OnDeck stack"'`) and dismisses them before any alarm. It's useful when changing the stacking layout.
+
+## Limitations
+
+- Google Calendar only (no iCloud, Outlook or Exchange yet).
+- macOS only.
+- A closed lid or a sleeping Mac can't play anything.
+- You need your own Google Cloud OAuth client. There's no shared, Google-verified client.
+
+## Version history
+
+See [CHANGELOG.md](CHANGELOG.md). On Deck went from idea to daily driver in a few days of rapid iteration, mostly by voice notes after real meetings, such as "the time text is too small" or "make that a slider". The changelog records that path.
+
+## How it was built
+
+On Deck was designed and built by [@ncoval](https://github.com/ncoval) working with Claude (Anthropic's AI) as a pair programmer: Nick set the product direction and tested each build on his own calendar, and Claude wrote and compiled the code. It's shared as an example of what one person and an AI agent can build together in a short time.
+
+## Credits
+
+- The bundled alarm sound `OnDeck/chime.mp3` is from [Pixabay](https://pixabay.com/) and is used under the [Pixabay Content License](https://pixabay.com/service/license-summary/), not the MIT license below. If you redistribute On Deck, keep it bundled with the app or replace it with your own sound.
+
+## License
+
+The source code is under the [MIT License](LICENSE).

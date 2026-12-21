@@ -1,0 +1,11 @@
+# Your Google OAuth client ID and secret. Never commit this file;
+# it is created from templates/Config.example.swift by build.sh.
+OnDeck/Config.swift
+
+# Build output
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+.DS_Store
