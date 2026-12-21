@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>On Deck for Mac</title>
-<meta name="claude:search" content="Website for On Deck, a free open-source Mac menu bar app that shows meeting reminders from Google Calendar as a Spotlight-style card. Visitors can try a live demo of the reminder card, read the features, copy an install prompt for their AI agent and go to the GitHub repository. A product landing page with a dusk desktop illustration.">
+<meta name="claude:search" content="Website for On Deck, a free open-source Mac menu bar app that shows meeting reminders from Google Calendar as a Spotlight-style card. Visitors can try a live demo of the reminder card, including joining a call and the next reminder dropping in, read the features, copy an install prompt for their AI agent and go to the GitHub repository. A product landing page with a dusk desktop illustration.">
 <meta name="description" content="A meeting reminder for your Mac that you can't miss. Free and open source.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,6 +116,36 @@ nav .links a:hover{opacity:1}
 .volhint{position:absolute;top:36px;right:118px;z-index:9;background:var(--amber);color:#3b2a00;font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.3);display:none;white-space:nowrap}
 .volhint::before{content:"";position:absolute;top:-6px;right:22px;border:6px solid transparent;border-top:0;border-bottom-color:var(--amber)}
 .volhint.on{display:block;animation:drop .4s ease}
+.menubar{z-index:8}
+.bw{position:absolute;left:7%;top:11%;width:86%;height:76%;z-index:7;border-radius:12px;overflow:hidden;background:#fff;color:#14161a;box-shadow:0 24px 60px rgba(0,0,0,.45);display:none;transform-origin:50% 130%;transition:transform .6s cubic-bezier(.55,0,.8,.2),opacity .6s}
+.bw.open{display:flex;flex-direction:column;animation:pop .35s ease-out}
+.bw.min{transform:translateY(40%) scale(.05);opacity:0}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.bw .bar{flex:none;height:34px;background:#eceef2;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid #dcdfe5}
+.bw .tl{width:12px;height:12px;border-radius:50%;flex:none}
+.bw .url{margin-left:14px;flex:1;max-width:360px;background:#fff;border-radius:7px;font-size:12px;color:#5b6270;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bwbody{flex:1;display:grid;min-height:0}
+.pre{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:center;padding:20px 24px}
+.pre .cam{aspect-ratio:16/10;border-radius:12px;background:linear-gradient(160deg,#3a3f4b,#1f2229);display:grid;place-items:center}
+.ava{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px}
+.pre h4{margin:0 0 6px;font-size:22px;font-weight:600}
+.pre p{font-size:13px;color:#5b6270;margin:0 0 14px}
+.pre .jn{border:0;border-radius:999px;background:var(--blue);color:#fff;font:600 14px Figtree,system-ui,sans-serif;padding:10px 22px}
+.pre .jn.hit{background:#0848c7}
+.call{background:#1f2229;color:#fff;grid-template-rows:minmax(0,1fr) auto;padding:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:0}
+.tile{position:relative;border-radius:10px;background:#2d313b;display:grid;place-items:center}
+.tile.talk{box-shadow:inset 0 0 0 3px #8ab4f8}
+.tile span{position:absolute;left:10px;bottom:8px;font-size:12px}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:10px;padding-top:10px;font-size:12px}
+.ctrl i{width:34px;height:34px;border-radius:50%;background:#3c4043;display:block}
+.ctrl i.end{width:48px;border-radius:999px;background:#ea4335}
+.ctrl b{position:absolute;left:24px;font-weight:600}
+.cursor{position:absolute;z-index:10;width:22px;height:22px;pointer-events:none;display:none;transition:left .75s cubic-bezier(.45,0,.25,1),top .75s cubic-bezier(.45,0,.25,1)}
+.cursor.on{display:block}
+.cursor svg{width:22px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));transition:transform .12s}
+.cursor.click svg{transform:scale(.8)}
+@media(max-width:560px){.pre{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}.pre .cam{aspect-ratio:16/8}}
 .toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(20,18,40,.8);color:#fff;font-size:14px;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .3s;white-space:nowrap;z-index:6}
 .toast.on{opacity:1}
 @media(max-width:560px){.side{width:auto}.card .top{grid-template-columns:minmax(0,1fr)}.side{text-align:left}.desk{aspect-ratio:auto;min-height:560px}.window{display:none}}
@@ -210,6 +240,11 @@ footer a{color:#fff}
           <small>Volume for this demo only. Drag to 0 to mute.</small>
         </div>
         <div class="volhint" id="volhint">Too loud? Adjust the volume here</div>
+        <div class="bw" id="bw" aria-hidden="true">
+          <div class="bar"><i class="tl" style="background:#ff5f57"></i><i class="tl" id="bwmin" style="background:#febc2e"></i><i class="tl" style="background:#28c840"></i><div class="url" id="bwurl"></div></div>
+          <div class="bwbody" id="bwbody"></div>
+        </div>
+        <div class="cursor" id="cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1 3.8 7.4-2.8 1.4-3.8-7.5L4 20z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
         <div class="toast" id="toast"></div>
       </div>
       <div class="ctl" role="group" aria-label="Demo controls">
@@ -503,7 +538,7 @@ bash build.sh --install</code></pre>
     if (a === "alarm") { m.alarm = t.checked; return; }
     e.stopPropagation();
     if (a === "expand") { focus = id; render(true); return; }
-    if (a === "join") { toast(`Opening ${m.s.platform}…`); meetings = meetings.filter(x => x !== m); }
+    if (a === "join") { meetings = meetings.filter(x => x !== m); joinFlow(m, t); }
     if (a === "snooze") { toast("Snoozed until 2 minutes before"); meetings = meetings.filter(x => x !== m); setTimeout(() => { m.start = now() + 120000; meetings.push(m); focus = m.id; render(true); ding(); }, 4000); }
     if (a === "dismiss") {
       const left = (m.start - now()) / 1000;
@@ -515,7 +550,61 @@ bash build.sh --install</code></pre>
     render(true);
   });
 
-  const reset = (sec, sound) => { meetings = []; next = 0; add(sec, 0); if (sound) ding(); };
+  // ---------- what happens after Join ----------
+  // A short scripted scene: the meeting's window opens, the pointer clicks "Join now",
+  // the call starts, the pointer minimizes the window, and the next reminder drops in
+  // 3 seconds before its 2-minute bell, so the loop starts again.
+  const colors = ["#1a73e8", "#e8710a", "#188038", "#a142f4", "#d93025"];
+  const initials = n => n.split(" ").map(w => w[0]).join("").slice(0, 2);
+  const urls = { "Google Meet": "meet.google.com/qpr-wmtk-zxa", "Zoom": "Zoom Meeting", "Microsoft Teams": "Microsoft Teams meeting" };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let flow = 0;
+
+  function stopFlow() {
+    flow++;
+    $("bw").className = "bw"; $("cur").className = "cursor";
+  }
+  function pointAt(el) {
+    const d = $("bw").parentElement.getBoundingClientRect(), r = el.getBoundingClientRect();
+    $("cur").style.left = (r.left - d.left + r.width * 0.55) + "px";
+    $("cur").style.top = (r.top - d.top + r.height * 0.55) + "px";
+  }
+  async function press() {
+    $("cur").classList.add("click"); await sleep(150); $("cur").classList.remove("click");
+  }
+
+  async function joinFlow(m, fromEl) {
+    stopFlow();
+    const my = flow, live = () => my === flow;
+    const s = m.s;
+    pointAt(fromEl);                                   // pointer starts where you clicked
+    $("cur").classList.add("on");
+    $("bwurl").textContent = urls[s.platform] || s.platform;
+    $("bwbody").className = "bwbody pre";
+    $("bwbody").innerHTML = `<div class="cam"><div class="ava" style="background:#5f6368">You</div></div>
+      <div><h4>Ready to join?</h4><p>${esc(s.org.split(" ")[0])} and ${s.people.length - 1} others are in this call</p>
+      <button class="jn" id="bwjoin" tabindex="-1">Join now</button></div>`;
+    $("bw").className = "bw open";
+    await sleep(550); if (!live()) return;
+    pointAt($("bwjoin"));
+    await sleep(800); if (!live()) return;
+    $("bwjoin").classList.add("hit"); await press(); if (!live()) return;
+    $("bwbody").className = "bwbody call";
+    $("bwbody").innerHTML = `<div class="tiles">${s.people.slice(0, 3).concat("You").map((p, i) =>
+      `<div class="tile${i === 0 ? " talk" : ""}"><div class="ava" style="background:${colors[i % colors.length]}">${esc(p === "You" ? "You" : initials(p))}</div><span>${esc(p)}</span></div>`).join("")}</div>
+      <div class="ctrl"><b>${esc(s.title)}</b><i></i><i></i><i class="end"></i></div>`;
+    await sleep(1900); if (!live()) return;
+    pointAt($("bwmin"));
+    await sleep(800); if (!live()) return;
+    await press(); if (!live()) return;
+    $("bw").classList.add("min");
+    await sleep(650); if (!live()) return;
+    $("bw").className = "bw"; $("cur").className = "cursor";
+    await sleep(900); if (!live()) return;
+    add(123);                                           // next meeting, bell at 2:00
+  }
+
+  const reset = (sec, sound) => { stopFlow(); meetings = []; next = 0; add(sec, 0); if (sound) ding(); };
   $("b15").addEventListener("click", () => { clicked = true; reset(14 * 60 + 52); });
   // Starts 3 seconds before the 2-minute mark, so you see the countdown reach 2:00 and the bell start.
   $("b2").addEventListener("click", () => reset(123, true));
