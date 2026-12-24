@@ -62,7 +62,7 @@ final class ReminderEngine: ObservableObject {
     @Published private(set) var selectedCalendarIDs: Set<String>
 
     let auth: GoogleAuth
-    private let chime = ChimePlayer()
+    private let chime = ChimePlayer(tone: ToneLibrary.shared.selectedTone)
     private let volumeRamp = VolumeRamp()
     /// One window per visible card, keyed by meeting id.
     private var panels: [String: ReminderPanelController] = [:]
@@ -282,6 +282,9 @@ final class ReminderEngine: ObservableObject {
         relayout()   // cheap: cards already in place don't move
 
         chime.volume = Float(UserDefaults.standard.double(forKey: PrefKeys.chimeVolume))
+        // Picks up a new choice in the tone picker (a no-op when it hasn't changed).
+        let tone = ToneLibrary.shared.selectedTone
+        if tone?.id != chime.toneID { chime.use(tone) }
         if ring { volumeRamp.begin() } else { volumeRamp.end() }
         if ring { chime.start() } else { chime.stop() }
         if isRinging != ring { isRinging = ring }

@@ -33,10 +33,11 @@ swiftc \
   OnDeck/*.swift \
   -o "$APP/Contents/MacOS/OnDeck"
 
-# Bundle the alarm sound(s), if present.
-for f in OnDeck/chime.*; do
-  [ -e "$f" ] && cp "$f" "$APP/Contents/Resources/"
-done
+# Bundle the alarm tones (OnDeck/Tones/*: the file names are the names in the picker).
+if [ -d OnDeck/Tones ]; then
+  mkdir -p "$APP/Contents/Resources/Tones"
+  cp OnDeck/Tones/* "$APP/Contents/Resources/Tones/"
+fi
 
 cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -49,8 +50,8 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>CFBundleName</key><string>On Deck</string>
   <key>CFBundleDisplayName</key><string>On Deck</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.1</string>
-  <key>CFBundleVersion</key><string>2</string>
+  <key>CFBundleShortVersionString</key><string>1.2</string>
+  <key>CFBundleVersion</key><string>3</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>LSUIElement</key><true/>
   <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>

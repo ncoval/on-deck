@@ -4,6 +4,7 @@
 //
 //  Plays the 2-minute alarm as a seamless loop through AVAudioEngine. `start()` and
 //  `stop()` are idempotent because ReminderEngine calls one of them every second.
+//  The same class plays the one-shot tone previews in the menu (see Tones.swift).
 //
 
 import AVFoundation
@@ -11,15 +12,18 @@ import Foundation
 
 /// Loops the 2-minute warning sound.
 ///
-/// Swap the sound without touching code: drop a file named `chime.wav` (or .m4a, .mp3,
-/// .aiff, .caf) into  ~/Library/Application Support/OnDeck/  and restart On Deck.
-/// Otherwise the `chime.mp3` bundled in the app (a soft bell) is used.
-/// With no file, On Deck plays its own built-in ~5-second gentle phrase.
+/// The sound is the tone chosen in the menu (bundled, or a file in the tones folder; see
+/// `ToneLibrary`). Each file is decoded into memory so looping is gapless, with leading
+/// silence trimmed and its loudness evened out, so every tone rings at a similar level.
+/// With no audio file at all, On Deck synthesizes its own ~6-second gentle phrase.
 final class ChimePlayer {
     private let engine = AVAudioEngine()
     private let player = AVAudioPlayerNode()
     private var buffer: AVAudioPCMBuffer?
     private(set) var isPlaying = false
+    /// The `Tone.id` of the loaded sound (nil = the synthesized phrase).
+    private(set) var toneID: String?
+    private var loops = true
     private var configObserver: NSObjectProtocol?
 
     /// ~/Library/Application Support/OnDeck, where a user can drop their own chime file.
@@ -28,8 +32,9 @@ final class ChimePlayer {
             .appendingPathComponent("OnDeck", isDirectory: true)
     }
 
-    init() {
-        buffer = Self.loadCustomSound() ?? Self.synthesizePhrase()
+    init(tone: Tone?) {
+        buffer = tone.flatMap { Self.decode($0.url) } ?? Self.synthesizePhrase()
+        toneID = tone?.id
         engine.attach(player)
         if let buffer {
             engine.connect(player, to: engine.mainMixerNode, format: buffer.format)
@@ -51,12 +56,35 @@ final class ChimePlayer {
         set { player.volume = max(0, min(1, newValue)) }
     }
 
-    /// Starts looping. Does nothing if already playing.
-    func start() {
+    /// Switches to another tone. If the alarm is ringing, it carries on with the new one.
+    func use(_ tone: Tone?) {
+        guard tone?.id != toneID || buffer == nil else { return }
+        let wasPlaying = isPlaying
+        stop()
+        buffer = tone.flatMap { Self.decode($0.url) } ?? Self.synthesizePhrase()
+        toneID = tone?.id
+        if let buffer {
+            engine.disconnectNodeOutput(player)
+            engine.connect(player, to: engine.mainMixerNode, format: buffer.format)
+        }
+        if wasPlaying { start() }
+    }
+
+    /// Starts playing: looping for the alarm, or once for a preview (`finished` is then
+    /// called on the main queue when the sound has played out). Does nothing if already
+    /// playing.
+    func start(loops: Bool = true, finished: (() -> Void)? = nil) {
         guard !isPlaying, let buffer else { return }
+        self.loops = loops
         do {
             if !engine.isRunning { try engine.start() }
-            player.scheduleBuffer(buffer, at: nil, options: .loops, completionHandler: nil)
+            if loops {
+                player.scheduleBuffer(buffer, at: nil, options: .loops, completionHandler: nil)
+            } else {
+                player.scheduleBuffer(buffer, at: nil, options: [], completionCallbackType: .dataPlayedBack) { _ in
+                    DispatchQueue.main.async { finished?() }
+                }
+            }
             player.play()
             isPlaying = true
         } catch {
@@ -81,32 +109,58 @@ final class ChimePlayer {
         if let buffer {
             engine.connect(player, to: engine.mainMixerNode, format: buffer.format)
         }
-        start()
+        start(loops: loops)
     }
 
     // MARK: - Sound sources
 
-    /// The user's file first, then the one bundled in the app. Decoded fully into memory
-    /// so looping is gapless.
-    private static func loadCustomSound() -> AVAudioPCMBuffer? {
-        let exts = ["wav", "m4a", "mp3", "aiff", "aif", "caf"]
-        var urls: [URL] = []
-        if let folder = customSoundFolder {
-            urls += exts.map { folder.appendingPathComponent("chime.\($0)") }
+    /// Decodes an audio file fully into memory, trims silence at the start (so the bell
+    /// rings the moment the alarm starts), and evens out its loudness so a quiet tone
+    /// and a loud one ring at about the same level. nil if the file can't be read.
+    static func decode(_ url: URL) -> AVAudioPCMBuffer? {
+        guard let file = try? AVAudioFile(forReading: url),
+              file.length > 0,
+              let full = AVAudioPCMBuffer(pcmFormat: file.processingFormat,
+                                          frameCapacity: AVAudioFrameCount(file.length)),
+              (try? file.read(into: full)) != nil,
+              let src = full.floatChannelData else { return nil }
+        let channels = Int(full.format.channelCount)
+        let frames = Int(full.frameLength)
+        guard frames > 0 else { return nil }
+
+        // First frame louder than about -50 dB, backed off 10 ms so the attack stays whole.
+        let threshold: Float = 0.003
+        var first = 0
+        search: for i in 0..<frames {
+            for c in 0..<channels where abs(src[c][i]) > threshold { first = i; break search }
         }
-        urls += exts.compactMap { Bundle.main.url(forResource: "chime", withExtension: $0) }
-        for url in urls where FileManager.default.fileExists(atPath: url.path) {
-            guard let file = try? AVAudioFile(forReading: url),
-                  let buf = AVAudioPCMBuffer(pcmFormat: file.processingFormat,
-                                             frameCapacity: AVAudioFrameCount(file.length)) else { continue }
-            do {
-                try file.read(into: buf)
-                return buf
-            } catch {
-                continue
+        first = max(0, first - Int(full.format.sampleRate * 0.01))
+        let length = frames - first
+
+        guard let out = AVAudioPCMBuffer(pcmFormat: full.format, frameCapacity: AVAudioFrameCount(length)),
+              let dst = out.floatChannelData else { return full }
+        out.frameLength = AVAudioFrameCount(length)
+
+        // Loudness: scale the RMS to about -18 dBFS, but never past a 0.9 peak and never
+        // more than 4x (so a near-silent file doesn't turn into hiss).
+        var sumSquares: Double = 0
+        var peak: Float = 0
+        for c in 0..<channels {
+            for i in first..<frames {
+                let v = src[c][i]
+                sumSquares += Double(v * v)
+                peak = max(peak, abs(v))
             }
         }
-        return nil
+        let rms = sqrt(sumSquares / Double(length * channels))
+        var gain: Float = 1
+        if rms > 0, peak > 0 {
+            gain = min(Float(0.126 / rms), 0.9 / peak, 4)
+        }
+        for c in 0..<channels {
+            for i in 0..<length { dst[c][i] = src[c][first + i] * gain }
+        }
+        return out
     }
 
     /// An original, soft ~6 second phrase: a warm pad under a slow bell melody

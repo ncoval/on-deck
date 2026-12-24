@@ -24,6 +24,7 @@ struct MenuContentView: View {
     // Plain ObservableObject instead of @State: the Command Line Tools can't expand the
     // @State macro in the newest SDKs.
     @StateObject private var ui = MenuState()
+    @ObservedObject private var tones = ToneLibrary.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -74,6 +75,8 @@ struct MenuContentView: View {
                 .buttonStyle(.borderless)
                 .help("Play the alarm for a few seconds")
             }
+
+            toneSection
 
             Toggle("Raise Mac volume when the alarm starts", isOn: $raiseVolume)
             if raiseVolume {
@@ -144,6 +147,106 @@ struct MenuContentView: View {
         }
         .padding(16)
         .frame(width: 360)
+        // New files in the tones folder appear on their own (the folder is watched);
+        // this also catches anything missed while the menu was closed.
+        .onAppear { tones.reload() }
+        .onDisappear { tones.stopPreview() }
+    }
+
+    /// The alarm tone picker: every tone has a play button to preview it before you
+    /// choose it. Your own tones come from the tones folder, which is watched.
+    private var toneSection: some View {
+        let selected = tones.selectedTone
+        return VStack(alignment: .leading, spacing: 6) {
+            Button {
+                ui.showTones.toggle()
+                if !ui.showTones { tones.stopPreview() }
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: ui.showTones ? "chevron.down" : "chevron.right")
+                        .font(.caption.weight(.bold))
+                        .frame(width: 12)
+                    Text("Alarm sound").font(.callout.weight(.semibold))
+                    Spacer()
+                    Text(selected?.name ?? "Built-in phrase")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+
+            if ui.showTones {
+                ScrollView(.vertical) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        ForEach(tones.tones) { tone in
+                            toneRow(tone, isSelected: tone.id == selected?.id)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .frame(height: min(200, CGFloat(tones.tones.count) * 26 + 4))
+
+                HStack(spacing: 12) {
+                    Button("Add tone…") {
+                        if let added = tones.addTonesWithPanel() { tones.select(added) }
+                    }
+                    Button("Open tones folder") { tones.openFolder() }
+                    Spacer()
+                    Link("Get more free tones", destination: ToneLibrary.moreTonesURL)
+                }
+                .buttonStyle(.link)
+                .font(.caption)
+
+                Text("Drop audio files (MP3, M4A, WAV, AIFF) into the tones folder and they appear here.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    /// One tone: a play/stop preview button, its name, and a checkmark if chosen.
+    /// Clicking the name chooses it.
+    private func toneRow(_ tone: Tone, isSelected: Bool) -> some View {
+        let previewing = tones.previewingID == tone.id
+        return HStack(spacing: 8) {
+            Button {
+                tones.togglePreview(tone, volume: Float(chimeVolume))
+            } label: {
+                Image(systemName: previewing ? "stop.circle.fill" : "play.circle")
+                    .foregroundStyle(previewing ? Color.accentColor : Color.secondary)
+            }
+            .buttonStyle(.borderless)
+            .help(previewing ? "Stop" : "Preview \(tone.name)")
+
+            Button {
+                tones.select(tone)
+            } label: {
+                HStack(spacing: 6) {
+                    Text(tone.name).font(.callout).lineLimit(1)
+                    if tone.isCustom {
+                        Text("yours")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 1)
+                            .background(Capsule().fill(Color.secondary.opacity(0.15)))
+                    }
+                    Spacer()
+                    if isSelected {
+                        Image(systemName: "checkmark").foregroundStyle(.tint)
+                    }
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+        .frame(height: 24)
+        .contextMenu {
+            Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([tone.url]) }
+        }
     }
 
     /// Shown until a Google account is connected.
@@ -406,5 +509,6 @@ final class MenuState: ObservableObject {
     @Published var launchAtLogin = SMAppService.mainApp.status == .enabled
     @Published var localError: String?
     @Published var showCalendars = false
+    @Published var showTones = false
     @Published var range: UpcomingRange = .day
 }
