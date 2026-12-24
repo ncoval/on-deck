@@ -73,7 +73,7 @@ struct MenuContentView: View {
                     Image(systemName: "play.circle")
                 }
                 .buttonStyle(.borderless)
-                .help("Play the alarm for a few seconds")
+                .help("Play the alarm once through, as it will ring")
             }
 
             toneSection
@@ -186,7 +186,14 @@ struct MenuContentView: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .frame(height: min(200, CGFloat(tones.tones.count) * 26 + 4))
+                .frame(height: min(5, CGFloat(tones.tones.count)) * 26 + 4)   // 5 rows; more scroll
+                .scrollIndicators(tones.tones.count > 5 ? .visible : .hidden)
+
+                if tones.tones.count > 5 {
+                    Text("Scroll for \(tones.tones.count - 5) more")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
 
                 HStack(spacing: 12) {
                     Button("Add tone…") {

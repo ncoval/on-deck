@@ -422,8 +422,10 @@ final class ReminderEngine: ObservableObject {
     }
 
     /// Plays the alarm for a few seconds so the user can judge the volume.
+    /// The play button next to Alarm volume: rings the real alarm (volume ramp included)
+    /// for one full pass of the chosen tone, at least 6.5 s.
     func previewChime() {
-        previewChimeUntil = Date().addingTimeInterval(6.5)
+        previewChimeUntil = Date().addingTimeInterval(max(6.5, chime.duration + 0.3))
         tick()
     }
 

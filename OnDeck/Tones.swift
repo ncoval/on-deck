@@ -117,8 +117,9 @@ final class ToneLibrary: ObservableObject {
 
     // MARK: - Previews
 
-    /// Plays a tone once (up to 10 s) at the alarm volume, through the same decoding as
-    /// the real alarm, so it sounds exactly as it will. Tapping again stops it.
+    /// Plays a tone once, all the way through, at the alarm volume and through the same
+    /// decoding as the real alarm, so it sounds exactly as it will. Tapping again stops it.
+    /// (The backup timer only covers a lost completion callback.)
     func togglePreview(_ tone: Tone, volume: Float) {
         if previewingID == tone.id { stopPreview(); return }
         stopPreview()
@@ -129,7 +130,7 @@ final class ToneLibrary: ObservableObject {
         }
         previewPlayer = player
         previewingID = tone.id
-        previewTimer = Timer.scheduledTimer(withTimeInterval: 10, repeats: false) { [weak self] _ in
+        previewTimer = Timer.scheduledTimer(withTimeInterval: player.duration + 2, repeats: false) { [weak self] _ in
             self?.stopPreview()
         }
     }

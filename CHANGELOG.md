@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 - **Choose your alarm sound.** A new **Alarm sound** section in the menu lists five built-in tones (Soft bell, Minimal ringtone, Fairy dust, Tritone chime, Airport call) and any of your own, each with a play button to preview it before you choose it.
+- Previews play the whole tone once (the play button next to Alarm volume also rings for one full pass). The tone list shows five at a time and scrolls past that.
 - **Tones folder.** Drop audio files into `~/Library/Application Support/OnDeck/Tones/` and they appear in the picker right away; the folder is watched, so there's no restart. **Add tone…**, **Open tones folder** and a **Get more free tones** link (Pixabay) sit under the list.
 
 ### Changed

@@ -50,6 +50,12 @@ final class ChimePlayer {
         }
     }
 
+    /// Length of one pass of the loaded sound, in seconds.
+    var duration: TimeInterval {
+        guard let buffer, buffer.format.sampleRate > 0 else { return 0 }
+        return Double(buffer.frameLength) / buffer.format.sampleRate
+    }
+
     /// The alarm's own volume (0…1), separate from the Mac's output volume.
     var volume: Float {
         get { player.volume }
