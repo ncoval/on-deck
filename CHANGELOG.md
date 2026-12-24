@@ -4,6 +4,16 @@ All notable changes to On Deck. The version numbers before 1.0.0 were assigned a
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.0] - 2026-12-24
+
+### Added
+- **Choose your alarm sound.** A new **Alarm sound** section in the menu lists five built-in tones (Soft bell, Minimal ringtone, Fairy dust, Tritone chime, Airport call) and any of your own, each with a play button to preview it before you choose it.
+- **Tones folder.** Drop audio files into `~/Library/Application Support/OnDeck/Tones/` and they appear in the picker right away; the folder is watched, so there's no restart. **Add tone…**, **Open tones folder** and a **Get more free tones** link (Pixabay) sit under the list.
+
+### Changed
+- Every tone has the silence at its start trimmed and its loudness evened out, so the alarm starts at once and different tones ring at about the same level. The default bell is now about 2 dB louder as a result.
+- The bundled sound moved from `OnDeck/chime.mp3` to `OnDeck/Tones/Soft bell.mp3`. An old custom `chime.*` file in Application Support still works and is listed as "My chime".
+
 ## [1.1.0] - 2026-12-21
 
 ### Changed

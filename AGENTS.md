@@ -40,13 +40,13 @@ Common requests and where to make them:
 | "Remind me 10 minutes before by default" | `Config.defaultReminderMinutes` in `OnDeck/Config.swift` |
 | "Start the alarm 1 minute before" | `Config.chimeLeadSeconds` |
 | "Allow reminders more than an hour early" | `Config.maxReminderMinutes` |
-| "Different sound" | Put `chime.mp3` (or .m4a/.wav/.aiff/.caf) in `~/Library/Application Support/OnDeck/`; no rebuild needed |
+| "Different sound" | Pick one under **Alarm sound** in the menu, or drop audio files into `~/Library/Application Support/OnDeck/Tones/` (they appear at once, no rebuild). Built-in tones live in `OnDeck/Tones/`; the file name is the display name |
 | "Skip events whose title contains X" | Add a check in `CalendarAPI.makeMeeting` |
 | "Recognize platform Y's links" | Add a regex to `MeetingLinkFinder.patterns` and a name to `Meeting.hostPlatform` in `Meeting.swift` |
 | "Bigger, smaller or different-colored card" | `ReminderView.swift` (width is `ReminderPanelController.width`) |
 | "Different snooze choices" | `SnoozeOption` in `ReminderEngine.swift` |
 
-Settings in the bell menu don't need code: calendars, alarm volume, the volume ramp, alert hours, the per-event mute and Open at login.
+Settings in the bell menu don't need code: calendars, the alarm sound, alarm volume, the volume ramp, alert hours, the per-event mute and Open at login.
 
 Note that `Config.swift` is gitignored, so knob changes made there stay on the user's machine. If you want to contribute a new default upstream, also change `templates/Config.example.swift`.
 

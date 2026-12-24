@@ -402,6 +402,7 @@ bash build.sh --install</code></pre>
 
   // ---------- history ----------
   const vers = [
+    ["1.2", "Dec 24", "Pick your alarm sound, with a preview button for each. Drop your own tones in a folder and they appear at once."],
     ["1.1", "Dec 21", "Join tucks away other reminders until their own 2-minute marks, so nothing rings over your call."],
     ["1.0", "Dec 21", "Open source: comments throughout, README, this site, install-with-AI guide."],
     ["0.9", "Dec 21", "Stacked reminders, Dismiss all, and a fix for strips hiding behind the top card."],
@@ -690,6 +691,7 @@ bash build.sh --install</code></pre>
       ${ui.cals ? `<div class="day">MY CALENDARS</div>${calRows(true)}<div class="day">SHARED WITH ME</div>${calRows(false)}` : ""}<hr>
       <label><input type="checkbox">Only meetings with other people or a link</label>
       <div class="sl">Alarm volume <input type="range" value="70" aria-label="Alarm volume"> ▶</div>
+      <button class="exp" style="font-weight:500">▸ Alarm sound <span>Soft bell</span></button>
       <label><input type="checkbox" checked>Raise Mac volume when the alarm starts</label>
       <div class="ind"><div class="sl">Up to <input type="range" value="75" aria-label="Up to"><output>75%</output></div>
         <div class="sl">Over <input type="range" value="0" aria-label="Over"><output>10s</output></div>

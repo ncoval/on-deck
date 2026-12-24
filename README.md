@@ -71,7 +71,9 @@ People whose day is a stack of video calls and who do focused work in between: m
 - **Raise Mac volume when the alarm starts**, optional and on by default: it ramps up gradually to a target you choose (default 75%) over a time you choose (10 s to 2 min), unmutes if needed, and never lowers a volume that's already higher. **Put my volume back afterwards** restores your earlier level, unless you changed it yourself while the alarm was ringing.
 - **Alarm volume** slider with a preview button.
 - **Stop alarm** button in the menu as an emergency off switch.
-- **Custom sound**: put a `chime.mp3`, `.m4a`, `.wav`, `.aiff` or `.caf` file in `~/Library/Application Support/OnDeck/` and reopen the app. No rebuild needed.
+- **Choose the sound** under **Alarm sound** in the menu. Five tones are built in: Soft bell (the default), Minimal ringtone, Fairy dust, Tritone chime and Airport call. Every tone has a play button, so you can hear it before you choose it.
+- **Add your own tones** by dropping audio files (MP3, M4A, WAV, AIFF, CAF or AAC) into `~/Library/Application Support/OnDeck/Tones/`. The folder is watched, so new files show up in the picker right away, with no restart and no rebuild. The menu also has **Add tone…**, **Open tones folder**, and a **Get more free tones** link to [Pixabay's free sound effects](https://pixabay.com/sound-effects/search/chime/). Downloaded file names are tidied up for the list ("dragon-studio-minimalist-ringtone-450452.mp3" shows as "Dragon studio minimalist ringtone"). To rename a tone, rename its file.
+- **Every tone rings the same way.** On Deck trims the silence at the start of a file, so the sound begins the moment the alarm does, and evens out loudness, so a quiet tone and a loud one ring at about the same level.
 
 ### Snooze and dismiss
 - **Snooze** until 2, 5 or 10 minutes before the start. Choices that have already passed are hidden, and the button greys out when none are left.
@@ -128,7 +130,7 @@ On Deck is intentionally small (about 3,500 lines of Swift, no dependencies), so
 | Want to change… | Where |
 |---|---|
 | Default reminder time, 60-minute cap, alarm lead time (2 min), sync interval | `OnDeck/Config.swift` |
-| The sound | Drop a file in `~/Library/Application Support/OnDeck/`, or replace `OnDeck/chime.mp3` |
+| The sounds | Drop files in `~/Library/Application Support/OnDeck/Tones/` (no rebuild), or change the built-in set in `OnDeck/Tones/` (the file name is the name in the picker) |
 | Which events are skipped | `CalendarAPI.makeMeeting` |
 | Video platforms and link detection | `Meeting.swift` (`MeetingLinkFinder`, `hostPlatform`) |
 | The card's look | `ReminderView.swift` |
@@ -186,7 +188,7 @@ On Deck was designed and built by [@ncoval](https://github.com/ncoval) working w
 
 ## Credits
 
-- The bundled alarm sound `OnDeck/chime.mp3` is from [Pixabay](https://pixabay.com/) and is used under the [Pixabay Content License](https://pixabay.com/service/license-summary/), not the MIT license below. If you redistribute On Deck, keep it bundled with the app or replace it with your own sound.
+- The bundled alarm tones in `OnDeck/Tones/` are from [Pixabay](https://pixabay.com/sound-effects/) and are used under the [Pixabay Content License](https://pixabay.com/service/license-summary/), not the MIT license below. If you redistribute On Deck, keep them bundled with the app or replace them with your own sounds. Soft bell: "Soft Bell Air" by gigidelaromusic. Minimal ringtone: by Dragon Studio. Fairy dust: "Fairy Dust Magical Chime" by emand_edroff. Tritone chime: "A320 tritone chime" from freesound_community. Airport call: "Airport announcement call chime" by GraceSoundProductions.
 
 ## License
 

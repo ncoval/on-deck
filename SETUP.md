@@ -87,7 +87,7 @@ This builds `On Deck.app`, copies it to **/Applications**, and opens it. A bell 
 | Lid closed / Mac asleep | Nothing can play. That's a macOS limit. |
 | Skipped automatically | All-day events, events you declined, cancelled events, and Focus time, Out of office and Working location blocks. |
 
-**Changing the sound:** put any `chime.mp3`, `chime.m4a` or `chime.wav` file in `~/Library/Application Support/OnDeck/` and quit and reopen On Deck. It replaces the built-in bell without a rebuild. To change the built-in one instead, replace `OnDeck/chime.mp3` and run `bash build.sh --install` again.
+**Changing the sound:** open **Alarm sound** in the menu, press a tone's play button to hear it, and click its name to choose it. To add your own, drop audio files (MP3, M4A, WAV, AIFF, CAF or AAC) into `~/Library/Application Support/OnDeck/Tones/`, or use **Add tone…**. They appear in the list straight away, with no restart. **Open tones folder** takes you there, and **Get more free tones** opens [Pixabay's free sound effects](https://pixabay.com/sound-effects/search/chime/). A `chime.*` file left in `~/Library/Application Support/OnDeck/` by an older version shows up as "My chime". To change the built-in set, edit `OnDeck/Tones/` and run `bash build.sh --install` again.
 
 **Which calendars:** by default only your main calendar. Open **Calendars** in the menu to tick others, including calendars shared with you.
 
@@ -115,11 +115,12 @@ on-deck/
     ReminderEngine.swift   once-a-second scheduler: cards, snooze, dismiss, alarm
     ReminderPanelController.swift  the floating window and drop-in animation
     ReminderView.swift     the card's look
-    ChimePlayer.swift      loops the alarm sound
+    ChimePlayer.swift      loops the alarm sound (trims silence, evens out loudness)
+    Tones.swift            the tone list, the watched tones folder, previews
     VolumeRamp.swift       raises the Mac's volume when the alarm starts, restores it after
     AlertHours.swift       only alert on chosen days and hours
     Keychain.swift         stores the Google refresh token
-    chime.mp3              the soft bell (27 s, from Pixabay)
+    Tones/                 the built-in alarm tones (from Pixabay)
   templates/
     Config.example.swift   copy to OnDeck/Config.swift
 ```
